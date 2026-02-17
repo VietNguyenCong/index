@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lắc Lì Xì 2026 - Real Vibrate</title>
+    <style>
+        /* (Giữ nguyên phần CSS từ bản trước hoặc dùng bản rút gọn này) */
+        body { 
+            margin: 0; background: #b71c1c; height: 100vh; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-family: sans-serif; overflow: hidden; color: gold;
+        }
+        .lixi {
+            width: 150px; height: 230px; background: #d32f2f;
+            border: 4px solid #ffca28; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 50px; cursor: pointer; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .shaking { animation: shake 0.1s infinite; }
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            50% { transform: translate(-1px, -2px) rotate(-1deg); }
+            100% { transform: translate(1px, 2px) rotate(1deg); }
+        }
+        #popup {
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); background: white;
+            padding: 20px; border-radius: 15px; color: red; text-align: center;
+            width: 70%; box-shadow: 0 0 50px black; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LẮC LÌ XÌ BÍNH NGỌ 2026</h1>
+    <div class="lixi" id="lixi" onclick="handleLixiClick()">🧧</div>
+    <p>Chạm để lắc và nhận lộc!</p>
+
+    <div id="popup">
+        <h2>CHÚC MỪNG!</h2>
+        <p>Bạn nhận được:</p>
+        <h1 id="money">0đ</h1>
+        <button onclick="location.reload()" style="padding:10px; background:red; color:white; border:none; border-radius:5px;">LẮC LẠI</button>
+    </div>
+
+    <script>
+        function handleLixiClick() {
+            const lixi = document.getElementById('lixi');
+            const popup = document.getElementById('popup');
+            const moneyTxt = document.getElementById('money');
+            
+            // 1. Kiểm tra trình duyệt có hỗ trợ rung không
+            if ("vibrate" in navigator) {
+                // Rung theo kiểu nhịp: Rung 100ms, nghỉ 50ms, lặp lại
+                navigator.vibrate([100, 50, 100, 50, 100, 50, 400]);
+            }
+
+            // 2. Thêm hiệu ứng lắc hình ảnh
+            lixi.classList.add('shaking');
+
+            // 3. Sau 1.2 giây thì dừng và hiện kết quả
+            setTimeout(() => {
+                lixi.classList.remove('shaking');
+                
+                const gifts = ["5.000đ","10.000đ","20.000đ","50.000đ", "100.000đ","MỘT TRÀNG PHÁO TAY!"];
+                moneyTxt.innerText = gifts[Math.floor(Math.random() * gifts.length)];
+                
+                popup.style.display = 'block';
+                
+                // Rung một cái thật dài báo hiệu đã mở xong
+                if ("vibrate" in navigator) navigator.vibrate(500);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
